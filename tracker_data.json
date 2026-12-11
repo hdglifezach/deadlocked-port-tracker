@@ -1,0 +1,1234 @@
+{
+ "title": "Ratchet: Deadlocked PC port (OpenRAC) progress",
+ "updated": "2026-12-11 01:20",
+ "statuses": {
+  "completes": "Reaches the win (results screen then freezes)",
+  "plays": "Starts and plays, not finished yet",
+  "blocked": "Known blocker stops it",
+  "loads": "Loads with control, not played",
+  "untested": "No evidence yet"
+ },
+ "story": [
+  {
+   "step": "Title screen and menus",
+   "status": "completes",
+   "note": "Title, New Game, difficulty and save slot all work."
+  },
+  {
+   "step": "Opening movies",
+   "status": "completes",
+   "note": "All four intro movies play."
+  },
+  {
+   "step": "Boot Camp",
+   "status": "completes",
+   "note": "Played through by the owner."
+  },
+  {
+   "step": "First arena",
+   "status": "completes",
+   "note": "Waves clear; exit pad works."
+  },
+  {
+   "step": "DreadZone Station hub",
+   "status": "completes",
+   "note": "Big Al, Clank, vendor, ship pad."
+  },
+  {
+   "step": "Flight to the Battledome",
+   "status": "completes",
+   "note": "Vox broadcast and announcers play."
+  },
+  {
+   "step": "Battledome fight",
+   "status": "plays",
+   "note": "Plays; bots now kill wave 1 in a test build."
+  },
+  {
+   "step": "Turret kill (the win)",
+   "status": "completes",
+   "note": "Win is registered."
+  },
+  {
+   "step": "Results screen",
+   "status": "blocked",
+   "note": "Freezes. Biggest blocker."
+  },
+  {
+   "step": "Planet Select",
+   "status": "blocked",
+   "note": "Waits on the results screen."
+  }
+ ],
+ "blockers": [
+  {
+   "title": "Results screen freezes after every challenge win",
+   "body": "The win counts, then the screen dims and stops: no CHALLENGE COMPLETE panel, no prizes, no next challenge. Every completed challenge on every planet hits this. Kotor is testing a fix now.",
+   "blocks": "Story progress, prizes, planet unlocks",
+   "owner": "Kotor",
+   "details": "Board #173, fix candidate d166371ac."
+  },
+  {
+   "title": "Planet travel from the hub",
+   "body": "Planet Select only unlocks after a real Battledome finish, so it waits on the results screen. Testers reach planets with a warp shortcut until then.",
+   "blocks": "Playing the story past the Battledome",
+   "owner": "Waits on #1",
+   "details": "Board #174."
+  },
+  {
+   "title": "Battledome fight after the first wave",
+   "body": "Tonight's bot fix lets the bots kill wave 1 on their own, but some start-platform enemies retail has still never appear, so the fight can stall for a real player.",
+   "blocks": "A clean, aid-free Battledome run",
+   "owner": "Test",
+   "details": "Board #196; bot fix edaede180 merged, being re-verified."
+  },
+  {
+   "title": "Torval drones never take off",
+   "body": "In Seek and Destroy the 12 drones slide along an invisible line and stop, so there's nothing to chase.",
+   "blocks": "Torval challenge 2 and later",
+   "owner": "Torval lane",
+   "details": "Board #207."
+  },
+  {
+   "title": "Graphics gaps",
+   "body": "Lava draws as pink noise, the Battledome is a bit too bright, and Orxon shows white rectangles. Cosmetic: score counters on some HUDs show the wrong digits.",
+   "blocks": "Looks only, nothing gameplay",
+   "owner": "Parked",
+   "details": "PORT_CHECKLIST S32-S34, BACKLOG."
+  }
+ ],
+ "areas": [
+  {
+   "id": "battledome",
+   "name": "Battledome",
+   "group": "DreadZone Station",
+   "type": "Arena",
+   "level": "Level 1",
+   "img": "battledome.jpg",
+   "retail_time": "13:28",
+   "loads": true,
+   "summary": "First real fight. Reached through the story from a New Game. The win is detected, then the results screen freezes.",
+   "challenges": [
+    {
+     "name": "Advanced Qualifier",
+     "status": "completes",
+     "note": "Fight, bolt crank, bridge and dome all play; the turret dies and the game registers the win. Then the results screen freezes.",
+     "kind": "campaign",
+     "retail": "2:58 · 1,500 bolts · Green Medal",
+     "test_aid": false,
+     "details": "Win check fixed in 6fce95935; bot shots fixed in edaede180; freeze fix d166371ac in test (board #173)."
+    },
+    {
+     "name": "Grist for the Mill",
+     "status": "untested",
+     "note": "Needs the first results screen to pass before it unlocks.",
+     "kind": "dread",
+     "retail": "1:15 · 1,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "The Big Sleep",
+     "status": "untested",
+     "note": "Chains after Grist for the Mill.",
+     "kind": "dread",
+     "retail": "1:35 · 1,500 bolts",
+     "test_aid": false,
+     "details": ""
+    }
+   ]
+  },
+  {
+   "id": "catacrom",
+   "name": "Catacrom Four",
+   "group": "Planet",
+   "type": "Planet",
+   "level": "Level 2",
+   "img": "catacrom.jpg",
+   "retail_time": "25:01",
+   "loads": true,
+   "summary": "Graveyard planet. Objective beams now appear; three challenges reach their win, two more start and play.",
+   "challenges": [
+    {
+     "name": "Valley of Heroes",
+     "status": "completes",
+     "note": "Objective beam and map star show up; reaching the beam wins the challenge.",
+     "kind": "campaign",
+     "retail": "1:50 · 1,000 bolts",
+     "test_aid": true,
+     "details": "Fixed by the full level code translation (a9fd4e921). Tested with a teleport to the beam."
+    },
+    {
+     "name": "On the Prowl",
+     "status": "completes",
+     "note": "Wins at its beam. Tested with a teleport instead of walking there.",
+     "kind": "campaign",
+     "retail": "4:10 · 1,500 bolts",
+     "test_aid": true,
+     "details": ""
+    },
+    {
+     "name": "All Aboard the Landstalker",
+     "status": "completes",
+     "note": "Landstalker walker drives; wins at the arena beam (teleport aid).",
+     "kind": "campaign",
+     "retail": "1:28 · 2,000 bolts",
+     "test_aid": true,
+     "details": ""
+    },
+    {
+     "name": "Rise Up",
+     "status": "plays",
+     "note": "Zombie waves fight back and pay bolts; the test runs out of ammo before the last wave.",
+     "kind": "finale",
+     "retail": "1:36 · 2,500 bolts · Green Medal + Hacker Ray",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Hoverbike Madness",
+     "status": "plays",
+     "note": "Hoverbike race runs with timer and checkpoint rings; finish not tried yet.",
+     "kind": "dread",
+     "retail": "0:58 · 1,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Destruction Derby",
+     "status": "untested",
+     "note": "Listed, but locked until Hoverbike Madness is done.",
+     "kind": "dread",
+     "retail": "1:06 · 1,500 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Monuments of Death",
+     "status": "untested",
+     "note": "Listed, but locked until Hoverbike Madness is done.",
+     "kind": "dread",
+     "retail": "2:33 · 2,000 bolts",
+     "test_aid": false,
+     "details": ""
+    }
+   ]
+  },
+  {
+   "id": "sarathos",
+   "name": "Sarathos",
+   "group": "Planet",
+   "type": "Planet",
+   "level": "Level 4",
+   "img": "sarathos.jpg",
+   "retail_time": "40:59",
+   "loads": true,
+   "summary": "Swamp planet. A freeze at about 2 minutes in was fixed tonight; the Puma tank and the hoverbike race both run.",
+   "challenges": [
+    {
+     "name": "Alien Soil",
+     "status": "plays",
+     "note": "Swamp shoot-out works and enemies take damage; the door hack and the arena are not reached yet.",
+     "kind": "campaign",
+     "retail": "2:21 · 1,500 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Sarathos Sprint",
+     "status": "untested",
+     "note": "Needs the bots' EMP on a turret; not tried.",
+     "kind": "campaign",
+     "retail": "2:23 · 2,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Where the Leviathans Roam",
+     "status": "plays",
+     "note": "Title flyby, Puma tank drives and shoots; the capture points are not tried yet.",
+     "kind": "campaign",
+     "retail": "2:39 · 2,500 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "King of the Leviathans",
+     "status": "untested",
+     "note": "Needs the bots to hack orbs; not tried.",
+     "kind": "finale",
+     "retail": "2:16 · 3,000 bolts · Green Medal + Cable Launcher",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Check Me Out",
+     "status": "plays",
+     "note": "Hoverbike race runs: timer, rings, jump pads.",
+     "kind": "dread",
+     "retail": "1,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Swamp Fever",
+     "status": "untested",
+     "note": "Not selectable in the test list yet.",
+     "kind": "dread",
+     "retail": "2:32 · 2,500 bolts",
+     "test_aid": false,
+     "details": ""
+    }
+   ]
+  },
+  {
+   "id": "kronos",
+   "name": "Kronos",
+   "group": "Planet",
+   "type": "Planet",
+   "level": "Level 5",
+   "img": "kronos.jpg",
+   "retail_time": "57:41",
+   "loads": true,
+   "summary": "Dark Cathedral and the Shellshock boss fights. Loads and fights cleanly; the first challenge is being worked on.",
+   "challenges": [
+    {
+     "name": "Infiltrate the Cathedral",
+     "status": "plays",
+     "note": "Loads, fights and respawns fine; working out the spotlight-hack route now.",
+     "kind": "campaign",
+     "retail": "5:02 · 1,500 bolts",
+     "test_aid": false,
+     "details": "Hover-bot fix that started here (edaede180) also fixed Torval's bots."
+    },
+    {
+     "name": "Introducing Shellshock",
+     "status": "untested",
+     "note": "Boss fight; not reached.",
+     "kind": "campaign",
+     "retail": "1:40 · 2,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Enemies are Such a Grind",
+     "status": "untested",
+     "note": "Grind-rail challenge; not reached.",
+     "kind": "campaign",
+     "retail": "2:28 · 2,500 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Infiltrate the Cathedral, Part 2",
+     "status": "untested",
+     "note": "",
+     "kind": "campaign",
+     "retail": "2:54 · 3,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Shellshock Returns!",
+     "status": "untested",
+     "note": "",
+     "kind": "campaign",
+     "retail": "0:54 · 2,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Fight to the Cathedral",
+     "status": "untested",
+     "note": "",
+     "kind": "campaign",
+     "retail": "3:08 · 3,500 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Showdown with Shellshock",
+     "status": "untested",
+     "note": "",
+     "kind": "finale",
+     "retail": "3:45 · 6,000 bolts · Green Medal + Charge Boots",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Night Flight",
+     "status": "untested",
+     "note": "",
+     "kind": "dread",
+     "retail": "2:49 · 1,500 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Inverted Action",
+     "status": "untested",
+     "note": "",
+     "kind": "dread",
+     "retail": "2:18 · 2,500 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Dark City Arenas",
+     "status": "untested",
+     "note": "",
+     "kind": "dread",
+     "retail": "2:10 · 1,000 bolts",
+     "test_aid": false,
+     "details": ""
+    }
+   ]
+  },
+  {
+   "id": "avenger",
+   "name": "Avenger Tournament",
+   "group": "Battledome",
+   "type": "Tournament",
+   "level": "Arena",
+   "img": "avenger.jpg",
+   "retail_time": "1:31:04",
+   "loads": null,
+   "summary": "First Battledome tournament. Not reached in any test yet.",
+   "challenges": [
+    {
+     "name": "Manic Speed Demon",
+     "status": "untested",
+     "note": "Not tried yet: the tournament opens later in the story.",
+     "kind": "campaign",
+     "retail": "0:54 · 5,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "The Tower of Power",
+     "status": "untested",
+     "note": "",
+     "kind": "campaign",
+     "retail": "2:55 · 6,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Climb the Tower of Power",
+     "status": "untested",
+     "note": "",
+     "kind": "finale",
+     "retail": "2:35 · 7,000 bolts · Avenger armour",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Perfect Chrome Finish",
+     "status": "untested",
+     "note": "",
+     "kind": "dread",
+     "retail": "1:09 · 2,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Close and Personal",
+     "status": "untested",
+     "note": "",
+     "kind": "dread",
+     "retail": "1:53 · 5,000 bolts",
+     "test_aid": false,
+     "details": ""
+    }
+   ]
+  },
+  {
+   "id": "shaar",
+   "name": "Shaar",
+   "group": "Planet",
+   "type": "Planet",
+   "level": "Level 6",
+   "img": "shaar.jpg",
+   "retail_time": "1:43:30",
+   "loads": true,
+   "summary": "Frozen temple planet. Loads with the challenge running and vehicles in the arena; nobody has played it yet.",
+   "challenges": [
+    {
+     "name": "Return to the Deathbowl",
+     "status": "loads",
+     "note": "Level and challenge start load and you can move; not played.",
+     "kind": "campaign",
+     "retail": "0:57 · 6,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Landstalker Stalkin'",
+     "status": "untested",
+     "note": "",
+     "kind": "campaign",
+     "retail": "0:35 · 7,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "As the Wrench Turns",
+     "status": "untested",
+     "note": "",
+     "kind": "finale",
+     "retail": "3:32 · 8,000 bolts · Blue Medal",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Assault on the Frozen Tundra",
+     "status": "untested",
+     "note": "",
+     "kind": "dread",
+     "retail": "2:24 · 7,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Shoot to Kill",
+     "status": "untested",
+     "note": "",
+     "kind": "dread",
+     "retail": "1:33 · 1,500 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Whack-A-Swarmer",
+     "status": "untested",
+     "note": "",
+     "kind": "dread",
+     "retail": "1:25 · 1,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Robots in a Barrel",
+     "status": "untested",
+     "note": "",
+     "kind": "dread",
+     "retail": "1:08 · 2,000 bolts",
+     "test_aid": false,
+     "details": ""
+    }
+   ]
+  },
+  {
+   "id": "orxon",
+   "name": "Orxon",
+   "group": "Planet",
+   "type": "Planet",
+   "level": "Level 8",
+   "img": "orxon.jpg",
+   "retail_time": "2:02:53",
+   "loads": true,
+   "summary": "Mining facility. Loads with control; some white rectangles are drawn on screen (visual bug, parked).",
+   "challenges": [
+    {
+     "name": "Labyrinth of Death",
+     "status": "loads",
+     "note": "Loads with control; white rectangles on screen. Not played.",
+     "kind": "campaign",
+     "retail": "3:25 · 4,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Node Overload",
+     "status": "untested",
+     "note": "",
+     "kind": "campaign",
+     "retail": "2:35 · 5,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Refinery Ambush",
+     "status": "untested",
+     "note": "",
+     "kind": "campaign",
+     "retail": "2:01 · 6,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Chains of Villainy",
+     "status": "untested",
+     "note": "",
+     "kind": "finale",
+     "retail": "2:36 · 7,000 bolts · Blue Medal",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Swarming the Gauntlet",
+     "status": "untested",
+     "note": "",
+     "kind": "dread",
+     "retail": "1:18 · 2,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Scoring with the Blarg",
+     "status": "untested",
+     "note": "",
+     "kind": "dread",
+     "retail": "2:59 · 3,000 bolts",
+     "test_aid": false,
+     "details": ""
+    }
+   ]
+  },
+  {
+   "id": "crusader",
+   "name": "Crusader Tournament",
+   "group": "Battledome",
+   "type": "Tournament",
+   "level": "Arena",
+   "img": "crusader.jpg",
+   "retail_time": "2:20:29",
+   "loads": null,
+   "summary": "Second tournament, ends with the Reactor boss. Not reached yet.",
+   "challenges": [
+    {
+     "name": "Static Deathtrap",
+     "status": "untested",
+     "note": "Not tried yet: the tournament opens later in the story.",
+     "kind": "campaign",
+     "retail": "6,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Marathon",
+     "status": "untested",
+     "note": "",
+     "kind": "campaign",
+     "retail": "2:04 · 7,500 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Reactor Battle",
+     "status": "untested",
+     "note": "Boss.",
+     "kind": "finale",
+     "retail": "1:38 · 10,000 bolts · Crusader armour",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Zombie Attack",
+     "status": "untested",
+     "note": "",
+     "kind": "dread",
+     "retail": "2:21 · 5,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Heavy Metal",
+     "status": "untested",
+     "note": "",
+     "kind": "dread",
+     "retail": "3:12 · 2,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Endzone",
+     "status": "untested",
+     "note": "",
+     "kind": "dread",
+     "retail": "2:36 · 5,000 bolts",
+     "test_aid": false,
+     "details": ""
+    }
+   ]
+  },
+  {
+   "id": "valix",
+   "name": "The Valix Belt",
+   "group": "Planet",
+   "type": "Planet",
+   "level": "Level 7",
+   "img": "valix.jpg",
+   "retail_time": "2:46:38",
+   "loads": true,
+   "summary": "Lighthouse asteroid. Lost and Found wins for real; the hovership flies in Space Ace.",
+   "challenges": [
+    {
+     "name": "Lost and Found",
+     "status": "completes",
+     "note": "Jump on the bolt-crank pad, the bots turn it and the challenge wins (+10,200 bolts). Then the results freeze.",
+     "kind": "campaign",
+     "retail": "3:57 · 7,000 bolts",
+     "test_aid": false,
+     "details": "Needed the level-call fix 93ef75eef; pad colour fix 708d16e65."
+    },
+    {
+     "name": "Space Ace",
+     "status": "plays",
+     "note": "Hovership takes off, flies, guns and missiles work; kill counting not checked yet.",
+     "kind": "campaign",
+     "retail": "3:30 · 8,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Power Up!",
+     "status": "untested",
+     "note": "",
+     "kind": "campaign",
+     "retail": "2:47 · bolts n/a",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Let the Light Shine Through",
+     "status": "untested",
+     "note": "",
+     "kind": "finale",
+     "retail": "3:19 · 10,000 bolts · Gold Medal + Gravity Boots",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Time Extension!",
+     "status": "untested",
+     "note": "",
+     "kind": "dread",
+     "retail": "1:24 · 3,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Your Land is My Land",
+     "status": "untested",
+     "note": "",
+     "kind": "dread",
+     "retail": "1:32 · 5,000 bolts",
+     "test_aid": false,
+     "details": ""
+    }
+   ]
+  },
+  {
+   "id": "torval",
+   "name": "Planet Torval",
+   "group": "Planet",
+   "type": "Planet",
+   "level": "Level 10",
+   "img": "torval.jpg",
+   "retail_time": "3:05:00",
+   "loads": true,
+   "summary": "Ruins planet. The first challenge wins with test aids; the drone hunt is blocked.",
+   "challenges": [
+    {
+     "name": "Hoverbike or Bust",
+     "status": "completes",
+     "note": "Turrets die, the bots hack all six orbs and the forcefield cutscene plays (test aids). Then the results freeze.",
+     "kind": "campaign",
+     "retail": "2:44 · 7,000 bolts",
+     "test_aid": true,
+     "details": ""
+    },
+    {
+     "name": "Seek and Destroy",
+     "status": "blocked",
+     "note": "Hoverbike rides and fires, but the 12 drones never take off, so they can't be hunted.",
+     "kind": "campaign",
+     "retail": "2:04 · 8,000 bolts",
+     "test_aid": false,
+     "details": "Drones slide along an invisible line and stop; a new lane is on it (board #207)."
+    },
+    {
+     "name": "The Turn On",
+     "status": "untested",
+     "note": "",
+     "kind": "campaign",
+     "retail": "4:13 · 9,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Blast of Fresh Air",
+     "status": "untested",
+     "note": "",
+     "kind": "finale",
+     "retail": "2:15 · 10,000 bolts · Gold Medal",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Turret Trouble",
+     "status": "untested",
+     "note": "",
+     "kind": "dread",
+     "retail": "1:58 · 6,000 bolts",
+     "test_aid": false,
+     "details": ""
+    }
+   ]
+  },
+  {
+   "id": "vindicator",
+   "name": "Vindicator Tournament",
+   "group": "Battledome",
+   "type": "Tournament",
+   "level": "Arena",
+   "img": "vindicator.jpg",
+   "retail_time": "3:21:20",
+   "loads": null,
+   "summary": "Third tournament, ends with the Eviscerator. Not reached yet.",
+   "challenges": [
+    {
+     "name": "Murphy's Law",
+     "status": "untested",
+     "note": "Not tried yet: the tournament opens later in the story.",
+     "kind": "campaign",
+     "retail": "1:51 · 8,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Air Drop",
+     "status": "untested",
+     "note": "",
+     "kind": "campaign",
+     "retail": "2:21 · 10,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Eviscerator Battle",
+     "status": "untested",
+     "note": "Boss.",
+     "kind": "finale",
+     "retail": "1:53 · 15,000 bolts · Vindicator armour",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Higher Ground",
+     "status": "untested",
+     "note": "",
+     "kind": "dread",
+     "retail": "3:26 · 5,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "The Corkscrew",
+     "status": "untested",
+     "note": "",
+     "kind": "dread",
+     "retail": "3:59 · 7,000 bolts",
+     "test_aid": false,
+     "details": ""
+    }
+   ]
+  },
+  {
+   "id": "stygia",
+   "name": "Stygia",
+   "group": "Planet",
+   "type": "Planet",
+   "level": "Level 11",
+   "img": "stygia.jpg",
+   "retail_time": "3:41:18",
+   "loads": true,
+   "summary": "Tempus Station. Loads and opens on the Landstalker controls panel, like retail; not played.",
+   "challenges": [
+    {
+     "name": "Junking the Jammers",
+     "status": "loads",
+     "note": "Loads and shows the Landstalker controls panel; not played.",
+     "kind": "campaign",
+     "retail": "4:04 · 9,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Energy Collector",
+     "status": "untested",
+     "note": "",
+     "kind": "campaign",
+     "retail": "2:32 · 10,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Shields Up!",
+     "status": "untested",
+     "note": "",
+     "kind": "campaign",
+     "retail": "2:07 · 10,989 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Shield Survival",
+     "status": "untested",
+     "note": "",
+     "kind": "finale",
+     "retail": "1:28 · 12,000 bolts · Black Medal",
+     "test_aid": false,
+     "details": ""
+    }
+   ]
+  },
+  {
+   "id": "maraxus",
+   "name": "Maraxus",
+   "group": "Planet",
+   "type": "Planet",
+   "level": "Level 13",
+   "img": "maraxus.jpg",
+   "retail_time": "3:54:12",
+   "loads": true,
+   "summary": "Prison planet. Used to crash on arrival; now loads with control.",
+   "challenges": [
+    {
+     "name": "Jail Break",
+     "status": "loads",
+     "note": "Loads with control (the arrival crash is fixed); not played.",
+     "kind": "campaign",
+     "retail": "1:49 · 8,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Total Control",
+     "status": "untested",
+     "note": "",
+     "kind": "campaign",
+     "retail": "2:04 · 9,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Leave No Man Behind",
+     "status": "untested",
+     "note": "",
+     "kind": "campaign",
+     "retail": "2:08 · 10,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Showdown in Delta Block",
+     "status": "untested",
+     "note": "",
+     "kind": "finale",
+     "retail": "2:30 · 11,866 bolts · Black Medal",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Speed Trap",
+     "status": "untested",
+     "note": "",
+     "kind": "dread",
+     "retail": "1:08 · 10,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Spider on a Wire",
+     "status": "untested",
+     "note": "",
+     "kind": "dread",
+     "retail": "2:05 · 8,000 bolts",
+     "test_aid": false,
+     "details": ""
+    }
+   ]
+  },
+  {
+   "id": "liberator",
+   "name": "Liberator Tournament",
+   "group": "Battledome",
+   "type": "Tournament",
+   "level": "Arena",
+   "img": "liberator.jpg",
+   "retail_time": "4:07:49",
+   "loads": null,
+   "summary": "Last tournament, ends with Ace Hardlight. Not reached yet.",
+   "challenges": [
+    {
+     "name": "Swarmer Surprise",
+     "status": "untested",
+     "note": "Not tried yet: the tournament opens later in the story.",
+     "kind": "campaign",
+     "retail": "2:03 · 10,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Accelerator",
+     "status": "untested",
+     "note": "",
+     "kind": "campaign",
+     "retail": "1:35 · 14,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Ace Hardlight Battle",
+     "status": "untested",
+     "note": "Boss.",
+     "kind": "finale",
+     "retail": "1:41 · 20,000 bolts · Liberator armour",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Dynamite Baseball",
+     "status": "untested",
+     "note": "",
+     "kind": "dread",
+     "retail": "1:51 · 4,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Less Is More",
+     "status": "untested",
+     "note": "",
+     "kind": "dread",
+     "retail": "2:17 · 12,000 bolts",
+     "test_aid": false,
+     "details": ""
+    }
+   ]
+  },
+  {
+   "id": "ghost",
+   "name": "Ghost Station",
+   "group": "Planet",
+   "type": "Planet",
+   "level": "Level 14",
+   "img": "ghost.jpg",
+   "retail_time": "4:20:19",
+   "loads": true,
+   "summary": "Clean intro, HUD and enemies after tonight's crash fixes; not played.",
+   "challenges": [
+    {
+     "name": "The Grinding Chase",
+     "status": "loads",
+     "note": "Clean intro, HUD and enemies; not played.",
+     "kind": "campaign",
+     "retail": "4:30 · 10,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Running the Gauntlet",
+     "status": "untested",
+     "note": "",
+     "kind": "campaign",
+     "retail": "4:58 · 12,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Prison Break",
+     "status": "untested",
+     "note": "",
+     "kind": "campaign",
+     "retail": "2:24 · 14,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Escape",
+     "status": "untested",
+     "note": "",
+     "kind": "finale",
+     "retail": "5:06 · 16,000 bolts",
+     "test_aid": false,
+     "details": ""
+    }
+   ]
+  },
+  {
+   "id": "control",
+   "name": "DreadZone Control Level",
+   "group": "Finale",
+   "type": "Finale",
+   "level": "Level 15",
+   "img": "control.jpg",
+   "retail_time": "4:46:29",
+   "loads": true,
+   "summary": "The endgame. Loads; the Vox TV cutscene now renders. The last fight (Gleeman Vox) has no results screen and is not counted in the 88.",
+   "challenges": [
+    {
+     "name": "Destroy the East Generator",
+     "status": "loads",
+     "note": "Loads; the Vox TV cutscene renders. Not played.",
+     "kind": "campaign",
+     "retail": "3:29 · 20,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Destroy the West Generator",
+     "status": "untested",
+     "note": "",
+     "kind": "campaign",
+     "retail": "3:16 · 30,000 bolts",
+     "test_aid": false,
+     "details": ""
+    },
+    {
+     "name": "Destroy the Central Core",
+     "status": "untested",
+     "note": "",
+     "kind": "finale",
+     "retail": "3:19",
+     "test_aid": false,
+     "details": ""
+    }
+   ]
+  }
+ ],
+ "systems": [
+  {
+   "name": "Menus and title",
+   "status": "completes",
+   "note": "Title, main menu, New Game, difficulty, pause menu, weapons and equipment pages all match retail. Empty save slots show odd rows."
+  },
+  {
+   "name": "Save and load",
+   "status": "completes",
+   "note": "Autosaves at the hub, ship and Battledome arrival; cards reload to the right spot."
+  },
+  {
+   "name": "HUD",
+   "status": "plays",
+   "note": "Health, ammo, bolts, map and bot pad match retail. Some score counters draw the wrong digits."
+  },
+  {
+   "name": "Challenges page",
+   "status": "plays",
+   "note": "Now lists each planet's challenges with rewards (fixed tonight); full list needs real progress."
+  },
+  {
+   "name": "Results screen",
+   "status": "blocked",
+   "note": "Freezes after every win. Fix in test."
+  },
+  {
+   "name": "Planet Select",
+   "status": "blocked",
+   "note": "Locked until the Battledome results screen works."
+  },
+  {
+   "name": "Weapons",
+   "status": "plays",
+   "note": "Dual Vipers and Magma Cannon fire, hit and use ammo. The other weapons are untested; buying from the vendor is untested."
+  },
+  {
+   "name": "Vehicles",
+   "status": "plays",
+   "note": "Landstalker, Hoverbike, Puma and Hovership all drive and shoot in tests."
+  },
+  {
+   "name": "Hover bots",
+   "status": "plays",
+   "note": "Follow, fight, EMP, hack orbs and turn cranks. Tonight's fix made them aim and move correctly."
+  },
+  {
+   "name": "Cutscenes and movies",
+   "status": "plays",
+   "note": "Intro movies, hub, flight and planet arrivals play. Post-results Vox scenes not reached; one intro caption missing."
+  },
+  {
+   "name": "Audio",
+   "status": "plays",
+   "note": "Music and voice lines work; some sound effects not compared with retail yet."
+  },
+  {
+   "name": "Graphics",
+   "status": "plays",
+   "note": "Characters and levels look right; lava, brightness and Orxon rectangles still off."
+  }
+ ],
+ "recent_wins": [
+  {
+   "time": "19:00",
+   "text": "Hand-off functions now pass their values along, fixing a batch of quiet bugs in menus and fights.",
+   "commit": "eec9e5ac2"
+  },
+  {
+   "time": "20:11",
+   "text": "The Battledome now knows when you've won the first challenge.",
+   "commit": "6fce95935"
+  },
+  {
+   "time": "20:50",
+   "text": "Game callbacks hand back their answers, so more objectives can finish.",
+   "commit": "48c8f03fc"
+  },
+  {
+   "time": "21:11",
+   "text": "Every planet's own game code is now translated instead of skipped: Catacrom's objective beams appear and its challenges can finish.",
+   "commit": "a9fd4e921"
+  },
+  {
+   "time": "22:13",
+   "text": "Test shortcut: warping to a planet gives the bot upgrades you'd have by then.",
+   "commit": "46e25b581"
+  },
+  {
+   "time": "22:15",
+   "text": "Valix bolt-crank pad glows like retail.",
+   "commit": "708d16e65"
+  },
+  {
+   "time": "23:04",
+   "text": "Sarathos no longer freezes after two minutes; Valix Lost and Found now finishes.",
+   "commit": "93ef75eef"
+  },
+  {
+   "time": "23:56",
+   "text": "The pause menu's Challenges page lists the planet's challenges.",
+   "commit": "02a1f7d7a"
+  },
+  {
+   "time": "00:20",
+   "text": "Test shortcut to make every challenge on a planet selectable.",
+   "commit": "ee4ba28da"
+  },
+  {
+   "time": "01:02",
+   "text": "Torval and Valix know all their challenges (5 and 6).",
+   "commit": "149900b66 + 00bd90608"
+  },
+  {
+   "time": "01:15",
+   "text": "Hover bots aim and move to the right spots; their shots fire from the right place. Bots kill Battledome wave 1 on their own.",
+   "commit": "edaede180"
+  }
+ ],
+ "sources": [
+  "work/retail_ref/TIMELINE.md",
+  "work/orchestrator/LEVEL_CENSUS.md",
+  "work/orchestrator/PORT_CHECKLIST_2026-12-10.md",
+  "work/testteam/lane_*.md",
+  "work/testteam/test2_sarathos.md",
+  "work/testteam/test3_bd_turret.md",
+  "work/testteam/test_bdfight/quad_return_bug.md",
+  "work/kotor/catacrom_play.md",
+  "work/testteam/test_playthrough_qa.md",
+  "Team Board cards 173 174 196 197 205 206 207 210",
+  "git log rac4-bootcamp-wip"
+ ]
+}
