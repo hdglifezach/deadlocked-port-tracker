@@ -1,6 +1,6 @@
 {
  "title": "Ratchet: Deadlocked PC port (OpenRAC) progress",
- "updated": "2026-12-11 01:20",
+ "updated": "2026-12-11 03:27",
  "statuses": {
   "completes": "Reaches the win (results screen then freezes)",
   "plays": "Starts and plays, not finished yet",
@@ -42,17 +42,17 @@
   {
    "step": "Battledome fight",
    "status": "plays",
-   "note": "Plays; bots now kill wave 1 in a test build."
+   "note": "Plays; the bots kill wave 1, then the gunship and pod spawner never switch on, so a real run stalls."
   },
   {
    "step": "Turret kill (the win)",
    "status": "completes",
-   "note": "Win is registered."
+   "note": "Win is registered, with test aids past the stalled fight."
   },
   {
    "step": "Results screen",
    "status": "blocked",
-   "note": "Freezes. Biggest blocker."
+   "note": "Freezes on the merged build. Fix works on a test build, in final checks."
   },
   {
    "step": "Planet Select",
@@ -63,10 +63,10 @@
  "blockers": [
   {
    "title": "Results screen freezes after every challenge win",
-   "body": "The win counts, then the screen dims and stops: no CHALLENGE COMPLETE panel, no prizes, no next challenge. Every completed challenge on every planet hits this. Kotor is testing a fix now.",
+   "body": "The win counts, then the screen dims and stops: no CHALLENGE COMPLETE panel, no prizes, no next challenge. Every completed challenge on every planet hits this. A fix is found and works on Kotor's test build (Battledome win, CHALLENGE COMPLETE panel, Catacrom Four unlock, back to the hub); it is in final checks and not merged yet.",
    "blocks": "Story progress, prizes, planet unlocks",
    "owner": "Kotor",
-   "details": "Board #173, fix candidate d166371ac."
+   "details": "Board #173. Cause: a level's copy of the Battledome controller took the wrong call, so the results HUD mode was never set. Fix 0364f8cf2 (running copy's own call at the same offset); not on rac4-bootcamp-wip yet."
   },
   {
    "title": "Planet travel from the hub",
@@ -77,17 +77,38 @@
   },
   {
    "title": "Battledome fight after the first wave",
-   "body": "Tonight's bot fix lets the bots kill wave 1 on their own, but some start-platform enemies retail has still never appear, so the fight can stall for a real player.",
+   "body": "The bots kill wave 1, but then the gunship and pod spawner never switch on, so a real run stalls. Test aids get past it. Test's latest lead is a path function that loses its arguments; a proof build is running.",
    "blocks": "A clean, aid-free Battledome run",
    "owner": "Test",
-   "details": "Board #196; bot fix edaede180 merged, being re-verified."
+   "details": "Board #196; work/testteam/test_bdfight/NOTES.md. Spawner 8336 and carrier 8284 stay in state 2 because the path progress stays at -1 (func_L01_005D63B0 drops 4 arguments)."
   },
   {
-   "title": "Torval drones never take off",
-   "body": "In Seek and Destroy the 12 drones slide along an invisible line and stop, so there's nothing to chase.",
+   "title": "Hoverbike floats too high and its bullets miss",
+   "body": "In Torval's Seek and Destroy the drones fly now, but the hoverbike hovers about 25 units too high and its shots never hit a drone, so none of the 12 can be killed for real.",
    "blocks": "Torval challenge 2 and later",
    "owner": "Torval lane",
-   "details": "Board #207."
+   "details": "Board #207. Ground probe reads -2048 against retail's -375 in func_L02_004C3FA8; bullet-to-drone hit test never registers."
+  },
+  {
+   "title": "Catacrom Rise Up stalls at round 3",
+   "body": "Zombie waves work in round 1, but the wave trigger advances too early: round 2 ends a moment after it starts and round 3 has no enemies.",
+   "blocks": "Catacrom Four finale and its prize",
+   "owner": "Test 3",
+   "details": "Board #174; work/testteam/test3_bd_turret.md."
+  },
+  {
+   "title": "Valix Power Up! ends with Ratchet walking off",
+   "body": "The bots hack the orbs and the markers count now, but after the 4th orb Ratchet walks out of the station on his own and falls off the edge.",
+   "blocks": "Valix challenge 3 (test-aid route)",
+   "owner": "Valix lane",
+   "details": "Board #206; work/testteam/lane_valix.md. Not yet compared with retail."
+  },
+  {
+   "title": "Kronos crawlers deal no damage",
+   "body": "The junction turret can be taken over now, but in the first Kronos challenge the crawlers swarm Ratchet and his health never drops (retail: they kill him in about 10 seconds).",
+   "blocks": "Kronos challenge 1 fidelity",
+   "owner": "Kronos lane",
+   "details": "Board #205; work/testteam/lane_kronos.md."
   },
   {
    "title": "Graphics gaps",
@@ -107,16 +128,16 @@
    "img": "battledome.jpg",
    "retail_time": "13:28",
    "loads": true,
-   "summary": "First real fight. Reached through the story from a New Game. The win is detected, then the results screen freezes.",
+   "summary": "First real fight, reached through the story from a New Game. After the first wave the gunship and pod spawner never switch on, so the win needs test aids. Once won, the results screen freezes on the merged build (the fix works in a test build).",
    "challenges": [
     {
      "name": "Advanced Qualifier",
      "status": "completes",
-     "note": "Fight, bolt crank, bridge and dome all play; the turret dies and the game registers the win. Then the results screen freezes.",
+     "note": "Fight, bolt crank, bridge and dome all play and the game registers the win, but only with test aids past the stalled pod spawner. Then the results screen freezes on the merged build.",
      "kind": "campaign",
      "retail": "2:58 · 1,500 bolts · Green Medal",
-     "test_aid": false,
-     "details": "Win check fixed in 6fce95935; bot shots fixed in edaede180; freeze fix d166371ac in test (board #173)."
+     "test_aid": true,
+     "details": "Win check fixed in 6fce95935; bot shots fixed in edaede180. Results-screen fix (running-copy call, 0364f8cf2) works on Kotor's test build: CHALLENGE COMPLETE panel, X, Catacrom Four unlock, back to the hub; in final checks, not merged yet (board #173). Real fight: spawner 8336 and carrier 8284 never activate (board #196)."
     },
     {
      "name": "Grist for the Mill",
@@ -147,7 +168,7 @@
    "img": "catacrom.jpg",
    "retail_time": "25:01",
    "loads": true,
-   "summary": "Graveyard planet. Objective beams now appear; three challenges reach their win, two more start and play.",
+   "summary": "Graveyard planet. Objective beams appear; three challenges reach their win (teleport to the beam), three more start and play, and Rise Up stalls at round 3.",
    "challenges": [
     {
      "name": "Valley of Heroes",
@@ -178,17 +199,17 @@
     },
     {
      "name": "Rise Up",
-     "status": "plays",
-     "note": "Zombie waves fight back and pay bolts; the test runs out of ammo before the last wave.",
+     "status": "blocked",
+     "note": "Zombie waves fight back and pay bolts in round 1, but round 2 ends a moment after it starts and round 3 never gets enemies: the wave trigger advances early.",
      "kind": "finale",
      "retail": "1:36 · 2,500 bolts · Green Medal + Hacker Ray",
      "test_aid": false,
-     "details": ""
+     "details": "Board #174. Spawner works in round 1 (48 enemies). The round index jumps when the next wave trigger activates (event-script chain 00568EF0 -> 0056C878 -> 0056E630); retail's wave 2 lasts over 230 s with 45 live enemies. Notes: work/testteam/test3_bd_turret.md."
     },
     {
      "name": "Hoverbike Madness",
      "status": "plays",
-     "note": "Hoverbike race runs with timer and checkpoint rings; finish not tried yet.",
+     "note": "Hoverbike race runs: timer, checkpoint rings, time extensions and respawn. No blocker seen in short probes; finishing it needs a real driver.",
      "kind": "dread",
      "retail": "0:58 · 1,000 bolts",
      "test_aid": false,
@@ -196,8 +217,8 @@
     },
     {
      "name": "Destruction Derby",
-     "status": "untested",
-     "note": "Listed, but locked until Hoverbike Madness is done.",
+     "status": "plays",
+     "note": "Starts with the test shortcut that unlocks every challenge: the Landstalker drives, the 1:26 timer counts down, enemies appear and kills score. Not finished.",
      "kind": "dread",
      "retail": "1:06 · 1,500 bolts",
      "test_aid": false,
@@ -205,8 +226,8 @@
     },
     {
      "name": "Monuments of Death",
-     "status": "untested",
-     "note": "Listed, but locked until Hoverbike Madness is done.",
+     "status": "plays",
+     "note": "Starts at the burial field with the tower in view and the Vipers firing; no crash. Not played through.",
      "kind": "dread",
      "retail": "2:33 · 2,000 bolts",
      "test_aid": false,
@@ -223,12 +244,12 @@
    "img": "sarathos.jpg",
    "retail_time": "40:59",
    "loads": true,
-   "summary": "Swamp planet. A freeze at about 2 minutes in was fixed tonight; the Puma tank and the hoverbike race both run.",
+   "summary": "Swamp planet. A freeze at about 2 minutes in was fixed tonight; the Puma tank, the hoverbike race and the Landstalker challenge all start and run.",
    "challenges": [
     {
      "name": "Alien Soil",
      "status": "plays",
-     "note": "Swamp shoot-out works and enemies take damage; the door hack and the arena are not reached yet.",
+     "note": "Swamp shoot-out works, the gate opens, the arena loads and the first fights play with enemies taking damage. Later waves wait on the spawner fix (board #197).",
      "kind": "campaign",
      "retail": "2:21 · 1,500 bolts",
      "test_aid": false,
@@ -272,8 +293,8 @@
     },
     {
      "name": "Swamp Fever",
-     "status": "untested",
-     "note": "Not selectable in the test list yet.",
+     "status": "plays",
+     "note": "The Landstalker challenge starts and its timer runs (the warp now lists it, 0d7fe3f76). Not finished.",
      "kind": "dread",
      "retail": "2:32 · 2,500 bolts",
      "test_aid": false,
@@ -290,16 +311,16 @@
    "img": "kronos.jpg",
    "retail_time": "57:41",
    "loads": true,
-   "summary": "Dark Cathedral and the Shellshock boss fights. Loads and fights cleanly; the first challenge is being worked on.",
+   "summary": "Dark Cathedral and the Shellshock boss fights. Loads and fights cleanly; the first challenge plays up to the junction turret, which can now be taken over. Crawlers still do no damage.",
    "challenges": [
     {
      "name": "Infiltrate the Cathedral",
      "status": "plays",
-     "note": "Loads, fights and respawns fine; working out the spotlight-hack route now.",
+     "note": "Loads, fights and respawns fine. The junction turret now shows its Take Over prompt and mounts like retail; crawlers still deal no damage and the challenge is not finished.",
      "kind": "campaign",
      "retail": "5:02 · 1,500 bolts",
      "test_aid": false,
-     "details": "Hover-bot fix that started here (edaede180) also fixed Torval's bots."
+     "details": "Hover-bot fix that started here (edaede180) also fixed Torval's bots. Turret prompt fixed by 223d8e73e: a float result read in a branch delay slot was dropped (board #205)."
     },
     {
      "name": "Introducing Shellshock",
@@ -661,7 +682,7 @@
    "img": "valix.jpg",
    "retail_time": "2:46:38",
    "loads": true,
-   "summary": "Lighthouse asteroid. Lost and Found wins for real; the hovership flies in Space Ace.",
+   "summary": "Lighthouse asteroid. Lost and Found wins for real and Light Shine Through wins with test aids; the hovership flies and counts kills in Space Ace; Power Up! hacks its orbs, then Ratchet walks off on his own.",
    "challenges": [
     {
      "name": "Lost and Found",
@@ -675,7 +696,7 @@
     {
      "name": "Space Ace",
      "status": "plays",
-     "note": "Hovership takes off, flies, guns and missiles work; kill counting not checked yet.",
+     "note": "Hovership takes off, flies, guns and missiles work, and kills count towards the score (8 of 12 reached; the test aid parks the ship in terrain for the rest).",
      "kind": "campaign",
      "retail": "3:30 · 8,000 bolts",
      "test_aid": false,
@@ -683,20 +704,20 @@
     },
     {
      "name": "Power Up!",
-     "status": "untested",
-     "note": "",
+     "status": "blocked",
+     "note": "The bots now hack the orbs and the markers count (fixed in 223d8e73e), but after the 4th orb Ratchet walks out of the station on his own and falls off the edge.",
      "kind": "campaign",
      "retail": "2:47 · bolts n/a",
      "test_aid": false,
-     "details": ""
+     "details": "Seen with teleports (test aids). Not yet compared with retail: could be a scripted walk the port mis-runs, or an aid artefact (work/testteam/lane_valix.md, board #206)."
     },
     {
      "name": "Let the Light Shine Through",
-     "status": "untested",
-     "note": "",
+     "status": "completes",
+     "note": "Teleport onto the crank pad, the bots turn the bolt, the lighthouse cutscene plays and the win registers (test aids). Then the results freeze.",
      "kind": "finale",
      "retail": "3:19 · 10,000 bolts · Gold Medal + Gravity Boots",
-     "test_aid": false,
+     "test_aid": true,
      "details": ""
     },
     {
@@ -728,7 +749,7 @@
    "img": "torval.jpg",
    "retail_time": "3:05:00",
    "loads": true,
-   "summary": "Ruins planet. The first challenge wins with test aids; the drone hunt is blocked.",
+   "summary": "Ruins planet. The first challenge wins with test aids; the drones now fly, but the drone hunt is blocked by the hoverbike (it floats too high and its bullets do not hit).",
    "challenges": [
     {
      "name": "Hoverbike or Bust",
@@ -742,16 +763,16 @@
     {
      "name": "Seek and Destroy",
      "status": "blocked",
-     "note": "Hoverbike rides and fires, but the 12 drones never take off, so they can't be hunted.",
+     "note": "The drones now fly, but the hoverbike hovers about 25 units too high and its bullets never register a hit, so none of the 12 drones can be shot for real.",
      "kind": "campaign",
      "retail": "2:04 · 8,000 bolts",
      "test_aid": false,
-     "details": "Drones slide along an invisible line and stop; a new lane is on it (board #207)."
+     "details": "Drones fixed by da1eef92f (full 3D positions). Bike ground probe reads -2048 against retail's -375 (func_L02_004C3FA8); the bullet-to-drone hit never registers. Kill counter and win verified only with a labelled test aid (board #207)."
     },
     {
      "name": "The Turn On",
-     "status": "untested",
-     "note": "",
+     "status": "loads",
+     "note": "Starts with control, the bots and the vendor pad; the enemy mechs stand idle and no objective counter shows. First blocker not found yet.",
      "kind": "campaign",
      "retail": "4:13 · 9,000 bolts",
      "test_aid": false,
@@ -759,8 +780,8 @@
     },
     {
      "name": "Blast of Fresh Air",
-     "status": "untested",
-     "note": "",
+     "status": "loads",
+     "note": "Starts in the green hall with the bots; no counter on the HUD. Not played further.",
      "kind": "finale",
      "retail": "2:15 · 10,000 bolts · Gold Medal",
      "test_aid": false,
@@ -1118,12 +1139,12 @@
   {
    "name": "Challenges page",
    "status": "plays",
-   "note": "Now lists each planet's challenges with rewards (fixed tonight); full list needs real progress."
+   "note": "Lists each planet's challenges with rewards (fixed tonight). The warp test aid now sets up retail's challenge lists for Sarathos, Torval and Valix; a full list from real progress is not checked."
   },
   {
    "name": "Results screen",
    "status": "blocked",
-   "note": "Freezes after every win. Fix in test."
+   "note": "Freezes after every win on the merged build. The fix works on Kotor's test build (panel, prizes, unlock, back to the hub) and is in final checks."
   },
   {
    "name": "Planet Select",
@@ -1138,7 +1159,7 @@
   {
    "name": "Vehicles",
    "status": "plays",
-   "note": "Landstalker, Hoverbike, Puma and Hovership all drive and shoot in tests."
+   "note": "Landstalker, Hoverbike, Puma and Hovership all drive and shoot in tests. The hoverbike hovers too high and its bullets do not hit yet."
   },
   {
    "name": "Hover bots",
@@ -1174,7 +1195,7 @@
   },
   {
    "time": "20:50",
-   "text": "Game callbacks hand back their answers, so more objectives can finish.",
+   "text": "Game callbacks hand back their answers (10 functions), so more objectives can finish.",
    "commit": "48c8f03fc"
   },
   {
@@ -1214,8 +1235,38 @@
   },
   {
    "time": "01:15",
-   "text": "Hover bots aim and move to the right spots; their shots fire from the right place. Bots kill Battledome wave 1 on their own.",
+   "text": "Hover bots aim and move to the right spots; their shots fire from the right place. Bots kill Battledome wave 1 on their own (50 functions keep their full 3D positions).",
    "commit": "edaede180"
+  },
+  {
+   "time": "01:43",
+   "text": "Drones keep their full 3D positions (245 more functions): Torval's drones now fly round the level instead of sliding along a line.",
+   "commit": "da1eef92f"
+  },
+  {
+   "time": "01:48",
+   "text": "95 more functions that threw their answer away now hand it back, the same bug family as the Valix crank pad colour.",
+   "commit": "51b779bd8"
+  },
+  {
+   "time": "02:12",
+   "text": "17 more copies of the vector-returning functions keep their full 3D positions, so bots and shots behave in the first level too.",
+   "commit": "501d1bcdb"
+  },
+  {
+   "time": "02:23",
+   "text": "Test shortcut: the Sarathos warp sets up retail's challenge list, so Swamp Fever (the Landstalker challenge) can be started.",
+   "commit": "0d7fe3f76"
+  },
+  {
+   "time": "02:34",
+   "text": "The game's random-number unit is translated; it used to be a do-nothing stub that ran every frame in Catacrom Four.",
+   "commit": "bd236f92c"
+  },
+  {
+   "time": "02:57",
+   "text": "Decimal answers are no longer dropped after a jump: Valix's Power Up! orbs now count when hacked and Kronos's junction turret offers Take Over.",
+   "commit": "223d8e73e"
   }
  ],
  "sources": [
@@ -1226,6 +1277,7 @@
   "work/testteam/test2_sarathos.md",
   "work/testteam/test3_bd_turret.md",
   "work/testteam/test_bdfight/quad_return_bug.md",
+  "work/testteam/test_bdfight/NOTES.md",
   "work/kotor/catacrom_play.md",
   "work/testteam/test_playthrough_qa.md",
   "Team Board cards 173 174 196 197 205 206 207 210",
