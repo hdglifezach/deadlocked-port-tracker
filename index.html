@@ -276,6 +276,9 @@ section { margin-top: 44px; }
 }
 
 
+.support{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0}.support span{opacity:.8;font-size:.95rem}
+.supbtn{display:inline-block;padding:10px 18px;border-radius:999px;font-weight:700;text-decoration:none;background:#ff4f7b;color:#fff}
+.supbtn:hover,.supbtn:focus-visible{background:#ff2f63;outline:2px solid #fff;outline-offset:2px}
 .vids{list-style:none;padding:0;margin:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
 .vcard{border:1px solid var(--line,#333);border-radius:10px;overflow:hidden;background:var(--card,rgba(255,255,255,.03))}
 .vcard video{display:block;width:100%;aspect-ratio:16/9;background:#000}
@@ -288,6 +291,7 @@ section { margin-top: 44px; }
   <div class="onair"><span class="dot" aria-hidden="true"></span>DreadZone Network <span class="sep">/</span> Port feed</div>
   <h1>Deadlocked <em>PC Port</em> Tracker</h1>
   <p class="lede">How far the OpenRAC PC port of <i>Ratchet: Deadlocked</i> has come, planet by planet and challenge by challenge, checked against the original PS2 game.</p>
+  <p class="support"><a class="supbtn" href="https://shop.wizhouse.online/donate" target="_blank" rel="noopener">&#9829; Support the project</a> <span>Enjoying the progress? Chip in to keep the work going.</span></p>
   <p class="stamp">Last updated <time datetime="2026-12-11T23:30">11 Dec 2026, 23:30</time> · branch rac4-bootcamp-wip</p>
 </header>
 
@@ -329,6 +333,7 @@ section { margin-top: 44px; }
   <p class="intro">Recorded from the PC port the moment each fix landed: the game's own picture and sound.</p>
   <ul class="vids"><li class="vcard"><video controls preload="none" playsinline poster="https://rc.wizhouse.online/videos/run_2026-12-11_valix_light_shine_through_campaign_complete_e043a8d7e_TESTAIDS_tp_crank_enemies_pinned_godmode.jpg" src="https://rc.wizhouse.online/videos/run_2026-12-11_valix_light_shine_through_campaign_complete_e043a8d7e_TESTAIDS_tp_crank_enemies_pinned_godmode.mp4"></video><div class="vmeta"><h3>Valix: Let the Light Shine Through - CAMPAIGN COMPLETE</h3><p>A fix to how the game hands back callback results made the Valix campaign finale win again: Gold Medal and Gravity Boots, like the PS2.</p><p class="vsub">2026-12-11 · 0:47 · <span class="vaid">test aids</span></p></div></li><li class="vcard"><video controls preload="none" playsinline poster="https://rc.wizhouse.online/videos/run_2026-12-11_valix_your_land_is_my_land_complete_e043a8d7e_TESTAIDS_tp_nodes_enemies_pinned_godmode.jpg" src="https://rc.wizhouse.online/videos/run_2026-12-11_valix_your_land_is_my_land_complete_e043a8d7e_TESTAIDS_tp_nodes_enemies_pinned_godmode.mp4"></video><div class="vmeta"><h3>Valix: Your Land is My Land - complete</h3><p>Same fix: the three node pads capture and the challenge completes with retail&#x27;s 16,000 dread.</p><p class="vsub">2026-12-11 · 1:27 · <span class="vaid">test aids</span></p></div></li><li class="vcard"><video controls preload="none" playsinline poster="https://rc.wizhouse.online/videos/run_2026-12-11_sarathos_alien_soil_complete_TESTAID_god_ammo_orbshortcut.jpg" src="https://rc.wizhouse.online/videos/run_2026-12-11_sarathos_alien_soil_complete_TESTAID_god_ammo_orbshortcut.mp4"></video><div class="vmeta"><h3>Sarathos: Alien Soil - challenge complete</h3><p>The test tools learned where Ratchet is on Sarathos, so a script could walk and fight through the swamp to the win.</p><p class="vsub">2026-12-11 · 2:10 · <span class="vaid">test aids</span></p></div></li><li class="vcard"><video controls preload="none" playsinline poster="https://rc.wizhouse.online/videos/run_2026-12-11_catacrom_rise_up_CAMPAIGN_COMPLETE_TESTAID_pinned.jpg" src="https://rc.wizhouse.online/videos/run_2026-12-11_catacrom_rise_up_CAMPAIGN_COMPLETE_TESTAID_pinned.mp4"></video><div class="vmeta"><h3>Catacrom Four: Rise Up - CAMPAIGN COMPLETE</h3><p>The pod launcher flies in and the pods aim and die (fixes to dropped 128-bit results): all five rounds, Green Medal and Hacker Ray.</p><p class="vsub">2026-12-11 · 2:57 · <span class="vaid">test aids</span></p></div></li><li class="vcard"><video controls preload="none" playsinline poster="https://rc.wizhouse.online/videos/run_2026-12-11_torval_ch2_seek_and_destroy_REAL_KILLS_complete.jpg" src="https://rc.wizhouse.online/videos/run_2026-12-11_torval_ch2_seek_and_destroy_REAL_KILLS_complete.mp4"></video><div class="vmeta"><h3>Torval: Seek and Destroy - all 12 drones, real kills</h3><p>The hoverbike sits at the right height and its bullets hit: every drone shot down for real, no test aids.</p><p class="vsub">2026-12-11 · 2:17 · <span class="vaid vreal">no test aids</span></p></div></li></ul>
 </section>
+<script>document.querySelectorAll(".vids video").forEach(function(v){v.volume=0.25;});</script>
 <section aria-labelledby="h-board">
   <h2 id="h-board" class="sec"><span>All 88 challenges</span></h2>
   <ul class="legend"><li><span class="chip s-completes">Completes</span><span class="lg-n">16</span><span class="lg-t">Reaches the win (test aids marked)</span></li><li><span class="chip s-plays">Plays</span><span class="lg-n">17</span><span class="lg-t">Starts and plays, not finished yet</span></li><li><span class="chip s-blocked">Blocked</span><span class="lg-n">1</span><span class="lg-t">Known blocker stops it</span></li><li><span class="chip s-loads">Loads only</span><span class="lg-n">9</span><span class="lg-t">Loads with control, not played</span></li><li><span class="chip s-untested">Untested</span><span class="lg-n">45</span><span class="lg-t">No evidence yet</span></li></ul>
@@ -714,6 +719,7 @@ section { margin-top: 44px; }
 </section>
 
 <footer class="foot">
+  <p class="support"><a class="supbtn" href="https://shop.wizhouse.online/donate" target="_blank" rel="noopener">&#9829; Support me</a> <span>Every bit helps keep the port moving.</span></p>
   <p>Pictures are frames from a retail PS2 longplay, for reference only. Port status comes from the team's test notes, the Team Board and the merged commits. Anything without evidence is marked Untested.</p>
   <details class="tech"><summary>Sources</summary><p>work/retail_ref/TIMELINE.md; work/orchestrator/LEVEL_CENSUS.md; work/orchestrator/PORT_CHECKLIST_2026-12-10.md; work/testteam/lane_*.md; work/testteam/test2_sarathos.md; work/testteam/test3_bd_turret.md; work/testteam/test_bdfight/quad_return_bug.md; work/testteam/test_bdfight/NOTES.md; work/kotor/catacrom_play.md; work/testteam/test_playthrough_qa.md; work/testteam/lane_vehicles.md; work/orchestrator/SMOKE_LOG.md; Team Board cards 173 174 196 197 202 205 206 207 213 216 219; milestone videos (team archive); git log rac4-bootcamp-wip</p></details>
 </footer>
